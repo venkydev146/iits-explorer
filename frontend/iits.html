@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All IITs - IIT Explorer</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #eef3ff;
+        }
+
+        /* NAVBAR */
+        nav {
+            background: #0056d2;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav .logo {
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+        }
+
+        #themeToggle {
+            background: white;
+            color: #0056d2;
+            padding: 8px 12px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-top: 25px;
+            color: #003e9c;
+        }
+
+        /* Search Bar */
+        #searchBar {
+            display: block;
+            margin: 25px auto;
+            width: 90%;
+            padding: 12px;
+            border: 2px solid #0056d2;
+            border-radius: 8px;
+            font-size: 18px;
+            outline: none;
+        }
+
+        /* Filter Buttons */
+        #filter-buttons {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        #filter-buttons button {
+            background: #0056d2;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            margin: 5px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        #filter-buttons button:hover {
+            background: #003e9c;
+            transform: scale(1.05);
+        }
+
+        /* Grid */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 20px;
+        }
+
+        /* Card */
+        .card {
+            background: white;
+            padding: 15px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card img {
+            width: 100%;
+            height: 140px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .card button {
+            width: 100%;
+            padding: 10px;
+            background: #0056d2;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .card button:hover {
+            background: #003e9c;
+        }
+
+        .compareCheck {
+            margin-top: 5px;
+            transform: scale(1.3);
+            cursor: pointer;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #0056d2;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            margin-top: 30px;
+        }
+
+        /* DARK MODE */
+        body.dark { background: #1e1e1e; color: #f5f5f5; }
+        nav.dark { background: #111; }
+        footer.dark { background: #111; }
+        .card.dark { background: #2a2a2a; color: white; }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav id="navbar">
+        <div class="logo">IIT Explorer</div>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="iits.html">All IITs</a></li>
+            <li><a href="about.html">About</a></li>
+        </ul>
+        <button id="themeToggle">🌙</button>
+    </nav>
+
+    <h1>List of IITs in India</h1>
+
+    <!-- SEARCH BAR -->
+    <input type="text" id="searchBar" placeholder="Search IIT by name or location...">
+
+    <!-- FILTER BUTTONS -->
+    <div id="filter-buttons">
+        <button onclick="filterIITs('all')">All</button>
+        <button onclick="filterIITs('old')">Old</button>
+        <button onclick="filterIITs('new')">New</button>
+        <button onclick="filterIITs('north')">North</button>
+        <button onclick="filterIITs('south')">South</button>
+        <button onclick="filterIITs('east')">East</button>
+        <button onclick="filterIITs('west')">West</button>
+        <button onclick="sortAZ()">A–Z</button>
+    </div>
+
+    <!-- COMPARE BUTTON -->
+    <div style="text-align:center; margin-bottom:10px;">
+        <button onclick="compareIITs()" style="background:#003e9c; padding:10px 20px; border-radius:8px; color:white;">Compare Selected</button>
+    </div>
+
+    <div id="iit-list" class="grid-container"></div>
+
+    <!-- FOOTER -->
+    <footer id="footer">
+        <p>© 2025 IIT Explorer. All Rights Reserved.</p>
+        <p>Made with ❤ by <strong>Venky Yadav</strong></p>
+    </footer>
+
+    <!-- INTERNAL JS -->
+    <script>
+        let allIITs = [];
+
+        // Fetch IITs from backend
+        fetch("http://localhost:5000/api/iits")
+        .then(res => res.json())
+        .then(data => {
+            allIITs = data;
+            displayIITs(allIITs);
+        });
+
+        function displayIITs(list) {
+            const container = document.getElementById("iit-list");
+            container.innerHTML = "";
+
+            list.forEach(iit => {
+                const card = document.createElement("div");
+                card.className = "card";
+
+                card.innerHTML = `
+                    <input type="checkbox" class="compareCheck" value="${iit._id}">
+                    <img src="images/${iit.image}">
+                    <h3>${iit.shortName}</h3>
+                    <p>${iit.location}</p>
+                    <button onclick="viewDetails('${iit._id}')">View Courses</button>
+                `;
+
+                container.appendChild(card);
+            });
+        }
+
+        function viewDetails(id) {
+            window.location.href = "iit-details.html?id=" + id;
+        }
+
+        // Search
+        document.getElementById("searchBar").addEventListener("input", function() {
+            const key = this.value.toLowerCase();
+            const filtered = allIITs.filter(i =>
+                i.name.toLowerCase().includes(key) ||
+                i.shortName.toLowerCase().includes(key) ||
+                i.location.toLowerCase().includes(key)
+            );
+            displayIITs(filtered);
+        });
+
+        // Filter
+        function filterIITs(type) {
+            if (type === "all") return displayIITs(allIITs);
+            const filtered = allIITs.filter(i => 
+                i.category.toLowerCase() === type || 
+                i.region.toLowerCase() === type
+            );
+            displayIITs(filtered);
+        }
+
+        // Sort A–Z
+        function sortAZ() {
+            const sorted = [...allIITs].sort((a, b) => a.shortName.localeCompare(b.shortName));
+            displayIITs(sorted);
+        }
+
+        // Compare
+        function compareIITs() {
+            const selected = [...document.querySelectorAll(".compareCheck:checked")].map(c => c.value);
+            if (selected.length !== 2) return alert("Select exactly TWO IITs!");
+            window.location.href = `compare.html?i1=${selected[0]}&i2=${selected[1]}`;
+        }
+
+        // DARK MODE
+        if (localStorage.getItem("theme") === "dark") enableDarkMode();
+
+        document.getElementById("themeToggle").addEventListener("click", () => {
+            if (document.body.classList.contains("dark")) disableDarkMode();
+            else enableDarkMode();
+        });
+
+        function enableDarkMode() {
+            document.body.classList.add("dark");
+            document.getElementById("navbar").classList.add("dark");
+            document.getElementById("footer").classList.add("dark");
+
+            document.querySelectorAll(".card").forEach(c => c.classList.add("dark"));
+
+            document.getElementById("themeToggle").innerText = "☀";
+            localStorage.setItem("theme", "dark");
+        }
+
+        function disableDarkMode() {
+            document.body.classList.remove("dark");
+            document.getElementById("navbar").classList.remove("dark");
+            document.getElementById("footer").classList.remove("dark");
+            document.querySelectorAll(".card").forEach(c => c.classList.remove("dark"));
+            document.getElementById("themeToggle").innerText = "🌙";
+            localStorage.setItem("theme", "light");
+        }
+    </script>
+
+</body>
+</html>

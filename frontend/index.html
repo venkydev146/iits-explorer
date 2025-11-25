@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IIT Explorer - Home</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #eef3ff;
+        }
+
+        /* NAVBAR */
+        nav {
+            background: #0056d2;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom-left-radius: 10px;
+            border-bottom-right-radius: 10px;
+        }
+
+        nav .logo {
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 20px;
+            list-style: none;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+        }
+
+        nav ul li a:hover {
+            color: #cce0ff;
+        }
+
+        #themeToggle {
+            padding: 8px 12px;
+            background: white;
+            color: #0056d2;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            text-align: center;
+            padding: 70px 20px;
+        }
+
+        .hero h1 {
+            font-size: 40px;
+            color: #003e9c;
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: #333;
+            margin-top: 10px;
+        }
+
+        .explore-btn {
+            margin-top: 25px;
+            padding: 12px 20px;
+            background: #0056d2;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        .explore-btn:hover {
+            background: #003e9c;
+        }
+
+        /* FEATURES SECTION */
+        .features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        .feature-box {
+            background: white;
+            width: 280px;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        .feature-box h3 {
+            color: #0056d2;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #0056d2;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            font-size: 16px;
+            margin-top: 50px;
+        }
+
+        /* DARK MODE */
+        body.dark {
+            background: #1e1e1e;
+            color: #f5f5f5;
+        }
+
+        nav.dark {
+            background: #111;
+        }
+
+        footer.dark {
+            background: #111;
+        }
+
+        .feature-box.dark {
+            background: #2a2a2a;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav id="navbar">
+        <div class="logo">IIT Explorer</div>
+
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="iits.html">All IITs</a></li>
+            <li><a href="about.html">About</a></li>
+        </ul>
+
+        <button id="themeToggle">🌙</button>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <div class="hero">
+        <h1>Discover All IITs in One Place</h1>
+        <p>Your complete guide to Indian Institutes of Technology</p>
+
+        <button class="explore-btn" onclick="goToIITs()">Explore All IITs</button>
+    </div>
+
+    <!-- FEATURES SECTION -->
+    <div class="features">
+        <div class="feature-box">
+            <h3>📍 Explore All Locations</h3>
+            <p>Find IITs based on region like South, North, East, West, and Central.</p>
+        </div>
+
+        <div class="feature-box">
+            <h3>🎓 Course Details</h3>
+            <p>View B.Tech, M.Tech, Dual Degree, and other programs offered.</p>
+        </div>
+
+        <div class="feature-box">
+            <h3>⚖ Compare IITs</h3>
+            <p>Compare two IITs side-by-side to choose the better one.</p>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2025 IIT Explorer. All Rights Reserved.</p>
+        <p>Made with ❤ by <strong>Venky Yadav</strong></p>
+    </footer>
+
+    <!-- INTERNAL JS -->
+    <script>
+        function goToIITs() {
+            window.location.href = "iits.html";
+        }
+
+        // DARK MODE
+        if (localStorage.getItem("theme") === "dark") {
+            enableDarkMode();
+        }
+
+        document.getElementById("themeToggle").addEventListener("click", () => {
+            if (document.body.classList.contains("dark")) {
+                disableDarkMode();
+            } else {
+                enableDarkMode();
+            }
+        });
+
+        function enableDarkMode() {
+            document.body.classList.add("dark");
+            document.getElementById("navbar").classList.add("dark");
+
+            document.querySelectorAll(".feature-box").forEach(box => {
+                box.classList.add("dark");
+            });
+
+            document.querySelector("footer").classList.add("dark");
+            document.getElementById("themeToggle").innerText = "☀";
+
+            localStorage.setItem("theme", "dark");
+        }
+
+        function disableDarkMode() {
+            document.body.classList.remove("dark");
+            document.getElementById("navbar").classList.remove("dark");
+
+            document.querySelectorAll(".feature-box").forEach(box => {
+                box.classList.remove("dark");
+            });
+
+            document.querySelector("footer").classList.remove("dark");
+            document.getElementById("themeToggle").innerText = "🌙";
+
+            localStorage.setItem("theme", "light");
+        }
+    </script>
+
+</body>
+</html>

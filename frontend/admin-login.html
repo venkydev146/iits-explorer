@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - IIT Explorer</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #eef3ff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .login-box {
+            width: 350px;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            text-align: center;
+        }
+
+        h2 {
+            color: #003e9c;
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #0056d2;
+            border-radius: 8px;
+            margin-top: 12px;
+            font-size: 16px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #0056d2;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            margin-top: 15px;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        button:hover {
+            background: #003e9c;
+        }
+
+        #msg {
+            margin-top: 15px;
+            font-size: 16px;
+            color: red;
+            display: none;
+        }
+
+        /* DARK MODE */
+        body.dark { background: #1e1e1e; }
+        .login-box.dark {
+            background: #2a2a2a;
+            color: white;
+        }
+
+        #themeToggle {
+            margin-top: 20px;
+            background: #0056d2;
+            color: white;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-box" id="loginBox">
+        <h2>Admin Login</h2>
+
+        <input type="text" id="username" placeholder="Enter username">
+        <input type="password" id="password" placeholder="Enter password">
+
+        <button onclick="login()">Login</button>
+
+        <p id="msg"></p>
+        <button id="themeToggle">🌙</button>
+    </div>
+
+    <script>
+        const API = "http://localhost:5000/api/admin/login";
+
+        async function login() {
+            const username = document.getElementById("username").value.trim();
+            const password = document.getElementById("password").value.trim();
+            const msg = document.getElementById("msg");
+
+            if (!username || !password) {
+                msg.style.display = "block";
+                msg.innerText = "Please fill all fields";
+                return;
+            }
+
+            const res = await fetch(API, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ username, password })
+            });
+
+            const data = await res.json();
+
+            if (!data.success) {
+                msg.style.display = "block";
+                msg.innerText = data.message;
+                return;
+            }
+
+            // Save token
+            localStorage.setItem("adminToken", data.token);
+
+            // Redirect to dashboard
+            window.location.href = "admin.html";
+        }
+
+        // DARK MODE
+        if (localStorage.getItem("theme") === "dark") enableDarkMode();
+
+        document.getElementById("themeToggle").addEventListener("click", () => {
+            if (document.body.classList.contains("dark")) disableDarkMode();
+            else enableDarkMode();
+        });
+
+        function enableDarkMode() {
+            document.body.classList.add("dark");
+            document.getElementById("loginBox").classList.add("dark");
+            document.getElementById("themeToggle").innerText = "☀";
+            localStorage.setItem("theme", "dark");
+        }
+
+        function disableDarkMode() {
+            document.body.classList.remove("dark");
+            document.getElementById("loginBox").classList.remove("dark");
+            document.getElementById("themeToggle").innerText = "🌙";
+            localStorage.setItem("theme", "light");
+        }
+    </script>
+
+</body>
+</html>

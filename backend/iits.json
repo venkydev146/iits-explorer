@@ -1,0 +1,224 @@
+[
+  {
+    "shortName": "IITKGP",
+    "name": "Indian Institute of Technology Kharagpur",
+    "location": "Kharagpur, West Bengal",
+    "category": "Old",
+    "region": "East",
+    "image": "iitkgp.jpg",
+    "courses": { "btech": [], "mtech": [], "dualDegree": [], "other": [] }
+  },
+  {
+    "shortName": "IITB",
+    "name": "Indian Institute of Technology Bombay",
+    "location": "Mumbai, Maharashtra",
+    "category": "Old",
+    "region": "West",
+    "image": "iitb.jpg",
+    "courses": { "btech": [], "mtech": [], "dualDegree": [], "other": [] }
+  },
+  {
+    "shortName": "IITD",
+    "name": "Indian Institute of Technology Delhi",
+    "location": "New Delhi",
+    "category": "Old",
+    "region": "North",
+    "image": "iitd.jpg",
+    "courses": { "btech": [], "mtech": [], "dualDegree": [], "other": [] }
+  },
+  {
+    "shortName": "IITM",
+    "name": "Indian Institute of Technology Madras",
+    "location": "Chennai, Tamil Nadu",
+    "category": "Old",
+    "region": "South",
+    "image": "iitm.jpg",
+    "courses": { "btech": [], "mtech": [], "dualDegree": [], "other": [] }
+  },
+  {
+    "shortName": "IITK",
+    "name": "Indian Institute of Technology Kanpur",
+    "location": "Kanpur, Uttar Pradesh",
+    "category": "Old",
+    "region": "North",
+    "image": "iitk.jpg",
+    "courses": { "btech": [], "mtech": [], "dualDegree": [], "other": [] }
+  },
+  {
+    "shortName": "IITG",
+    "name": "Indian Institute of Technology Guwahati",
+    "location": "Guwahati, Assam",
+    "category": "Old",
+    "region": "North-East",
+    "image": "iitg.jpg",
+    "courses": { "btech": [], "mtech": [], "dualDegree": [], "other": [] }
+  },
+  {
+    "shortName": "IITR",
+    "name": "Indian Institute of Technology Roorkee",
+    "location": "Roorkee, Uttarakhand",
+    "category": "Old",
+    "region": "North",
+    "image": "iitr.jpg",
+    "courses": { "btech": [], "mtech": [], "dualDegree": [], "other": [] }
+  },
+
+  {
+    "shortName": "IITBHU",
+    "name": "Indian Institute of Technology (BHU) Varanasi",
+    "location": "Varanasi, Uttar Pradesh",
+    "category": "Old",
+    "region": "North",
+    "image": "iitbhu.jpg",
+    "courses": { "btech": [], "mtech": [], "dualDegree": [], "other": [] }
+  },
+
+  {
+    "shortName": "IITRPR",
+    "name": "Indian Institute of Technology Ropar",
+    "location": "Rupnagar, Punjab",
+    "category": "New",
+    "region": "North",
+    "image": "iitrpr.jpg",
+    "courses": { "btech": [], "mtech": [], "dualDegree": [], "other": [] }
+  },
+  {
+    "shortName": "IITJ",
+    "name": "Indian Institute of Technology Jodhpur",
+    "location": "Jodhpur, Rajasthan",
+    "category": "New",
+    "region": "West",
+    "image": "iitj.jpg",
+    "courses": { "btech": [], "mtech": [], "dualDegree": [], "other": [] }
+  },
+  {
+    "shortName": "IITBBS",
+    "name": "Indian Institute of Technology Bhubaneswar",
+    "location": "Bhubaneswar, Odisha",
+    "category": "New",
+    "region": "East",
+    "image": "iitbbs.jpg",
+    "courses": { "btech": [], "mtech": [], "dualDegree": [], "other": [] }
+  },
+  {
+    "shortName": "IITGN",
+    "name": "Indian Institute of Technology Gandhinagar",
+    "location": "Gandhinagar, Gujarat",
+    "category": "New",
+    "region": "West",
+    "image": "iitgn.jpg",
+    "courses": { "btech": [], "mtech": [], "dualDegree": [], "other": [] }
+  },
+
+  {
+    "shortName": "IITMandi",
+    "name": "Indian Institute of Technology Mandi",
+    "location": "Mandi, Himachal Pradesh",
+    "category": "New",
+    "region": "North",
+    "image": "iitmandi.jpg",
+    "courses": { "btech": [], "mtech": [], "dualDegree": [], "other": [] }
+  },
+
+  {
+    "shortName": "IITIndore",
+    "name": "Indian Institute of Technology Indore",
+    "location": "Indore, Madhya Pradesh",
+    "category": "New",
+    "region": "Central",
+    "image": "iitindore.jpg",
+    "courses": { "btech": [], "mtech": [], "dualDegree": [], "other": [] }
+  },
+
+  {
+    "shortName": "IITHyderabad",
+    "name": "Indian Institute of Technology Hyderabad",
+    "location": "Hyderabad, Telangana",
+    "category": "New",
+    "region": "South",
+    "image": "iith.jpg",
+    "courses": { "btech": [], "mtech": [], "dualDegree": [], "other": [] }
+  },
+
+  {
+    "shortName": "IITJammu",
+    "name": "Indian Institute of Technology Jammu",
+    "location": "Jammu, J&K",
+    "category": "New",
+    "region": "North",
+    "image": "iitjammu.jpg",
+    "courses": { "btech": [], "mtech": [], "dualDegree": [], "other": [] }
+  },
+
+  {
+    "shortName": "IITDharwad",
+    "name": "Indian Institute of Technology Dharwad",
+    "location": "Dharwad, Karnataka",
+    "category": "New",
+    "region": "South",
+    "image": "iitdharwad.jpg",
+    "courses": { "btech": [], "mtech": [], "dualDegree": [], "other": [] }
+  },
+
+  {
+    "shortName": "IITTirupati",
+    "name": "Indian Institute of Technology Tirupati",
+    "location": "Tirupati, Andhra Pradesh",
+    "category": "New",
+    "region": "South",
+    "image": "iittirupati.jpg",
+    "courses": { "btech": [], "mtech": [], "dualDegree": [], "other": [] }
+  },
+
+  {
+    "shortName": "IITPalakkad",
+    "name": "Indian Institute of Technology Palakkad",
+    "location": "Palakkad, Kerala",
+    "category": "New",
+    "region": "South",
+    "image": "iitpalakkad.jpg",
+    "courses": { "btech": [], "mtech": [], "dualDegree": [], "other": [] }
+  },
+
+  {
+    "shortName": "IITBhilai",
+    "name": "Indian Institute of Technology Bhilai",
+    "location": "Durg, Chhattisgarh",
+    "category": "New",
+    "region": "Central",
+    "image": "iitbhilai.jpg",
+    "courses": { "btech": [], "mtech": [], "dualDegree": [], "other": [] }
+  },
+
+  {
+    "shortName": "IITGoa",
+    "name": "Indian Institute of Technology Goa",
+    "location": "Goa",
+    "category": "New",
+    "region": "West",
+    "image": "iitgoa.jpg",
+    "courses": { "btech": [], "mtech": [], "dualDegree": [], "other": [] }
+  },
+
+  {
+    "shortName": "IITBh",
+    "name": "Indian Institute of Technology Bhilai",
+    "location": "Bhilai, Chhattisgarh",
+    "category": "New",
+    "region": "Central",
+    "image": "iitbh.jpg",
+    "courses": { "btech": [
+        
+    ], "mtech": [], "dualDegree": [], "other": [] }
+  },
+
+  {
+    "shortName": "IITBBS",
+    "name": "Indian Institute of Technology Bhubaneswar",
+    "location": "Bhubaneswar, Odisha",
+    "category": "New",
+    "region": "East",
+    "image": "iitbbs.jpg",
+    "courses": { "btech": [], "mtech": [], "dualDegree": [], "other": [] }
+  }
+]

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IIT Details</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #eef3ff;
+            padding-bottom: 40px;
+        }
+
+        /* NAVBAR */
+        nav {
+            background: #0056d2;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav .logo {
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+        }
+
+        #themeToggle {
+            background: white;
+            color: #0056d2;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        /* BOX */
+        .details-box {
+            max-width: 900px;
+            margin: 40px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+
+        .iit-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #003e9c;
+        }
+
+        .section-title {
+            background: #0056d2;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 6px;
+            margin-top: 25px;
+            font-size: 20px;
+        }
+
+        ul {
+            background: #f0f4ff;
+            padding: 15px;
+            border-radius: 10px;
+            list-style: none;
+            line-height: 1.7;
+        }
+
+        ul li::before {
+            content: "✔ ";
+            color: #0056d2;
+            font-weight: bold;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #0056d2;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            margin-top: 40px;
+        }
+
+        /* DARK MODE */
+        body.dark { background: #1e1e1e; color: white; }
+        nav.dark { background: #111; }
+        footer.dark { background: #111; }
+        .details-box.dark { background: #2a2a2a; color: white; }
+        .section-title.dark { background: #333; }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav id="navbar">
+        <div class="logo">IIT Explorer</div>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="iits.html">All IITs</a></li>
+            <li><a href="about.html">About</a></li>
+        </ul>
+        <button id="themeToggle">🌙</button>
+    </nav>
+
+    <!-- DETAILS BOX -->
+    <div id="iit-details" class="details-box">Loading...</div>
+
+    <!-- FOOTER -->
+    <footer id="footer">
+        <p>© 2025 IIT Explorer. All Rights Reserved.</p>
+        <p>Made with ❤ by <strong>Venky Yadav</strong></p>
+    </footer>
+
+    <!-- INTERNAL JS -->
+    <script>
+        const API = "http://localhost:5000/api/iits";
+
+        // Get IIT ID from URL
+        const params = new URLSearchParams(window.location.search);
+        const iitID = params.get("id");
+
+        // Fetch Details
+        fetch(`${API}/${iitID}`)
+            .then(res => res.json())
+            .then(iit => {
+                if (!iit || iit.message === "IIT not found") {
+                    document.getElementById("iit-details").innerHTML =
+                        "<h2>IIT Not Found</h2>";
+                    return;
+                }
+
+                document.getElementById("iit-details").innerHTML = `
+                    <img src="images/${iit.image}" class="iit-img">
+
+                    <h2>${iit.name}</h2>
+                    <p style="text-align:center;"><strong>📍 Location:</strong> ${iit.location}</p>
+
+                    <div class="section-title">🎓 B.Tech Courses</div>
+                    <ul>
+                        ${iit.courses.btech.map(c => `<li>${c}</li>`).join("")}
+                    </ul>
+
+                    <div class="section-title">🎓 Dual Degree</div>
+                    <ul>
+                        ${iit.courses.dualDegree.length
+                            ? iit.courses.dualDegree.map(c => `<li>${c}</li>`).join("")
+                            : "<li>No Dual Degree Programs</li>"}
+                    </ul>
+
+                    <div class="section-title">🎓 M.Tech Courses</div>
+                    <ul>
+                        ${iit.courses.mtech.map(c => `<li>${c}</li>`).join("")}
+                    </ul>
+
+                    <div class="section-title">📘 Other Courses</div>
+                    <ul>
+                        ${iit.courses.other.length
+                            ? iit.courses.other.map(c => `<li>${c}</li>`).join("")
+                            : "<li>No Other Courses Listed</li>"}
+                    </ul>
+                `;
+            })
+            .catch(err => {
+                document.getElementById("iit-details").innerHTML = 
+                    "<h2>Error loading details</h2>";
+            });
+
+        // DARK MODE
+        if (localStorage.getItem("theme") === "dark") enableDarkMode();
+
+        document.getElementById("themeToggle").addEventListener("click", () => {
+            if (document.body.classList.contains("dark")) disableDarkMode();
+            else enableDarkMode();
+        });
+
+        function enableDarkMode() {
+            document.body.classList.add("dark");
+            document.getElementById("navbar").classList.add("dark");
+            document.getElementById("footer").classList.add("dark");
+            document.getElementById("iit-details").classList.add("dark");
+            document.querySelectorAll(".section-title").forEach(s => s.classList.add("dark"));
+
+            document.getElementById("themeToggle").innerText = "☀";
+            localStorage.setItem("theme", "dark");
+        }
+
+        function disableDarkMode() {
+            document.body.classList.remove("dark");
+            document.getElementById("navbar").classList.remove("dark");
+            document.getElementById("footer").classList.remove("dark");
+            document.getElementById("iit-details").classList.remove("dark");
+            document.querySelectorAll(".section-title").forEach(s => s.classList.remove("dark"));
+
+            document.getElementById("themeToggle").innerText = "🌙";
+            localStorage.setItem("theme", "light");
+        }
+    </script>
+
+</body>
+</html>

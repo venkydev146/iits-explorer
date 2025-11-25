@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - IIT Explorer</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #eef3ff;
+        }
+
+        /* NAVBAR */
+        nav {
+            background: #0056d2;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom-left-radius: 10px;
+            border-bottom-right-radius: 10px;
+        }
+
+        nav .logo {
+            font-size: 24px;
+            color: white;
+            font-weight: bold;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+        }
+
+        #themeToggle {
+            background: white;
+            color: #0056d2;
+            padding: 8px 12px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        /* ABOUT BOX */
+        .about-container {
+            max-width: 900px;
+            margin: 40px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        }
+
+        h1 {
+            text-align: center;
+            color: #003e9c;
+        }
+
+        p {
+            line-height: 1.7;
+            font-size: 18px;
+            color: #444;
+        }
+
+        .highlight {
+            color: #0056d2;
+            font-weight: bold;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #0056d2;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            margin-top: 40px;
+            border-top-left-radius: 10px;
+            border-top-right-radius: 10px;
+        }
+
+        /* DARK MODE */
+        body.dark { background: #1e1e1e; color: white; }
+
+        nav.dark { background: #111; }
+
+        footer.dark { background: #111; }
+
+        .about-container.dark {
+            background: #2a2a2a;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav id="navbar">
+        <div class="logo">IIT Explorer</div>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="iits.html">All IITs</a></li>
+            <li><a href="about.html">About</a></li>
+        </ul>
+        <button id="themeToggle">🌙</button>
+    </nav>
+
+    <!-- ABOUT CONTENT -->
+    <div class="about-container" id="aboutBox">
+        <h1>About IIT Explorer</h1>
+
+        <p>
+            <span class="highlight">IIT Explorer</span> is a dedicated platform built to help students explore all 
+            <strong>23 Indian Institutes of Technology (IITs)</strong> in one place.
+        </p>
+
+        <p>
+            Our goal is to provide clear and organized information about each IIT, including:
+        </p>
+
+        <ul style="font-size:18px; line-height:1.8; margin-left:20px;">
+            <li>📍 Locations of all IITs</li>
+            <li>🎓 Available courses (B.Tech, M.Tech, Dual Degree, etc.)</li>
+            <li>📘 Department details</li>
+            <li>⚖ Compare any two IITs</li>
+            <li>📩 Contact form for queries</li>
+        </ul>
+
+        <p>
+            This project is created and developed by 
+            <span class="highlight">Venky Yadav</span> with a mission to make IIT information accessible to everyone.
+        </p>
+
+        <p style="margin-top:30px;">
+            Thank you for using IIT Explorer! 🚀  
+        </p>
+    </div>
+
+    <!-- FOOTER -->
+    <footer id="footer">
+        <p>© 2025 IIT Explorer. All Rights Reserved.</p>
+        <p>Made with ❤ by <strong>Venky Yadav</strong></p>
+    </footer>
+
+    <!-- INTERNAL JS -->
+    <script>
+        // Apply saved theme
+        if (localStorage.getItem("theme") === "dark") {
+            enableDarkMode();
+        }
+
+        document.getElementById("themeToggle").addEventListener("click", () => {
+            if (document.body.classList.contains("dark")) disableDarkMode();
+            else enableDarkMode();
+        });
+
+        function enableDarkMode() {
+            document.body.classList.add("dark");
+            document.getElementById("navbar").classList.add("dark");
+            document.getElementById("aboutBox").classList.add("dark");
+            document.getElementById("footer").classList.add("dark");
+
+            document.getElementById("themeToggle").innerText = "☀";
+            localStorage.setItem("theme", "dark");
+        }
+
+        function disableDarkMode() {
+            document.body.classList.remove("dark");
+            document.getElementById("navbar").classList.remove("dark");
+            document.getElementById("aboutBox").classList.remove("dark");
+            document.getElementById("footer").classList.remove("dark");
+
+            document.getElementById("themeToggle").innerText = "🌙";
+            localStorage.setItem("theme", "light");
+        }
+    </script>
+
+</body>
+</html>

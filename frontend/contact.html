@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - IIT Explorer</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #eef3ff;
+        }
+
+        /* NAVBAR */
+        nav {
+            background: #0056d2;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav .logo {
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+        }
+
+        #themeToggle {
+            background: white;
+            color: #0056d2;
+            padding: 8px 12px;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        /* CONTACT FORM CONTAINER */
+        .contact-box {
+            max-width: 600px;
+            margin: 40px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        }
+
+        h1 {
+            text-align: center;
+            color: #003e9c;
+        }
+
+        label {
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            border: 2px solid #0056d2;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        button {
+            background: #0056d2;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            margin-top: 15px;
+            width: 100%;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        button:hover {
+            background: #003e9c;
+        }
+
+        /* SUCCESS MESSAGE */
+        .success {
+            background: #4CAF50;
+            color: white;
+            padding: 12px;
+            margin-top: 15px;
+            border-radius: 8px;
+            display: none;
+            text-align: center;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #0056d2;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            margin-top: 40px;
+        }
+
+        /* DARK MODE */
+        body.dark { background: #1e1e1e; color: white; }
+
+        nav.dark { background: #111; }
+
+        footer.dark { background: #111; }
+
+        .contact-box.dark { background: #2a2a2a; }
+        
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav id="navbar">
+        <div class="logo">IIT Explorer</div>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="iits.html">All IITs</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <button id="themeToggle">🌙</button>
+    </nav>
+
+    <!-- CONTACT FORM -->
+    <div class="contact-box" id="contactBox">
+        <h1>Contact Us</h1>
+
+        <label>Your Name</label>
+        <input type="text" id="name" placeholder="Enter your name">
+
+        <label>Your Email</label>
+        <input type="email" id="email" placeholder="Enter your email">
+
+        <label>Your Message</label>
+        <textarea id="message" rows="5" placeholder="Type your message..."></textarea>
+
+        <button onclick="sendMessage()">Send Message</button>
+
+        <div class="success" id="successMsg">Message sent successfully!</div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer id="footer">
+        <p>© 2025 IIT Explorer. All Rights Reserved.</p>
+        <p>Made with ❤ by <strong>Venky Yadav</strong></p>
+    </footer>
+
+    <!-- INTERNAL JS -->
+    <script>
+        const API = "http://localhost:5000/api/contact";
+
+        // Send message to backend
+        async function sendMessage() {
+            const name = document.getElementById("name").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const message = document.getElementById("message").value.trim();
+
+            if (!name || !email || !message) {
+                alert("Please fill all fields!");
+                return;
+            }
+
+            const res = await fetch(API, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ name, email, message })
+            });
+
+            const data = await res.json();
+
+            if (data.success) {
+                document.getElementById("successMsg").style.display = "block";
+
+                // Clear fields
+                document.getElementById("name").value = "";
+                document.getElementById("email").value = "";
+                document.getElementById("message").value = "";
+
+                setTimeout(() => {
+                    document.getElementById("successMsg").style.display = "none";
+                }, 3000);
+            }
+        }
+
+        // DARK MODE
+        if (localStorage.getItem("theme") === "dark") enableDarkMode();
+
+        document.getElementById("themeToggle").addEventListener("click", () => {
+            if (document.body.classList.contains("dark")) disableDarkMode();
+            else enableDarkMode();
+        });
+
+        function enableDarkMode() {
+            document.body.classList.add("dark");
+            document.getElementById("navbar").classList.add("dark");
+            document.getElementById("contactBox").classList.add("dark");
+            document.getElementById("footer").classList.add("dark");
+            document.getElementById("themeToggle").innerText = "☀";
+
+            localStorage.setItem("theme", "dark");
+        }
+
+        function disableDarkMode() {
+            document.body.classList.remove("dark");
+            document.getElementById("navbar").classList.remove("dark");
+            document.getElementById("contactBox").classList.remove("dark");
+            document.getElementById("footer").classList.remove("dark");
+            document.getElementById("themeToggle").innerText = "🌙";
+
+            localStorage.setItem("theme", "light");
+        }
+    </script>
+
+</body>
+</html>

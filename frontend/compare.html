@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compare IITs - IIT Explorer</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #eef3ff;
+        }
+
+        /* NAVBAR */
+        nav {
+            background: #0056d2;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav .logo {
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+        }
+
+        #themeToggle {
+            background: white;
+            color: #0056d2;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        h1 {
+            text-align: center;
+            margin: 25px 0;
+            color: #003e9c;
+        }
+
+        /* COMPARISON BOX */
+        .compare-container {
+            max-width: 1100px;
+            margin: auto;
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding-bottom: 50px;
+        }
+
+        .iit-box {
+            background: white;
+            width: 45%;
+            min-width: 300px;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        }
+
+        .iit-box img {
+            width: 100%;
+            height: 180px;
+            border-radius: 10px;
+            object-fit: cover;
+            margin-bottom: 10px;
+        }
+
+        .iit-box h2 {
+            color: #003e9c;
+            text-align: center;
+        }
+
+        .section-title {
+            background: #0056d2;
+            color: white;
+            padding: 8px;
+            border-radius: 6px;
+            margin-top: 15px;
+            font-size: 18px;
+        }
+
+        ul {
+            background: #f0f4ff;
+            padding: 12px;
+            border-radius: 10px;
+            list-style: none;
+            margin-top: 10px;
+        }
+
+        ul li::before {
+            content: "✔ ";
+            color: #0056d2;
+            font-weight: bold;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #0056d2;
+            color: white;
+            text-align: center;
+            padding: 15px;
+        }
+
+        /* DARK MODE */
+        body.dark { background: #1e1e1e; color: white; }
+        nav.dark { background: #111; }
+        footer.dark { background: #111; }
+        .iit-box.dark { background: #2a2a2a; }
+        .section-title.dark { background: #333; }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav id="navbar">
+        <div class="logo">IIT Explorer</div>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="iits.html">All IITs</a></li>
+            <li><a href="about.html">About</a></li>
+        </ul>
+        <button id="themeToggle">🌙</button>
+    </nav>
+
+    <h1>Compare IITs</h1>
+
+    <div class="compare-container">
+        <div class="iit-box" id="iit1">Loading...</div>
+        <div class="iit-box" id="iit2">Loading...</div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer id="footer">
+        <p>© 2025 IIT Explorer. All Rights Reserved.</p>
+        <p>Made with ❤ by <strong>Venky Yadav</strong></p>
+    </footer>
+
+    <!-- INTERNAL JS -->
+    <script>
+        const API = "http://localhost:5000/api/iits";
+
+        // Get 2 selected IIT IDs from URL
+        const params = new URLSearchParams(window.location.search);
+        const id1 = params.get("i1");
+        const id2 = params.get("i2");
+
+        loadIIT(id1, "iit1");
+        loadIIT(id2, "iit2");
+
+        function loadIIT(id, boxID) {
+            fetch(`${API}/${id}`)
+                .then(res => res.json())
+                .then(iit => {
+                    if (!iit || iit.message === "IIT not found") {
+                        document.getElementById(boxID).innerHTML = "<h2>Not Found</h2>";
+                        return;
+                    }
+
+                    document.getElementById(boxID).innerHTML = `
+                        <img src="images/${iit.image}">
+                        <h2>${iit.name}</h2>
+                        <p style="text-align:center;"><strong>📍 ${iit.location}</strong></p>
+
+                        <div class="section-title">B.Tech Courses</div>
+                        <ul>${iit.courses.btech.map(c => `<li>${c}</li>`).join("")}</ul>
+
+                        <div class="section-title">Dual Degree</div>
+                        <ul>
+                            ${iit.courses.dualDegree.length 
+                                ? iit.courses.dualDegree.map(c => `<li>${c}</li>`).join("") 
+                                : "<li>No Dual Degree Programs</li>"}
+                        </ul>
+
+                        <div class="section-title">M.Tech Courses</div>
+                        <ul>${iit.courses.mtech.map(c => `<li>${c}</li>`).join("")}</ul>
+
+                        <div class="section-title">Other Courses</div>
+                        <ul>
+                            ${iit.courses.other.length 
+                                ? iit.courses.other.map(c => `<li>${c}</li>`).join("") 
+                                : "<li>No Other Courses Listed</li>"}
+                        </ul>
+                    `;
+                });
+        }
+
+        // DARK MODE
+        if (localStorage.getItem("theme") === "dark") enableDarkMode();
+
+        document.getElementById("themeToggle").addEventListener("click", () => {
+            if (document.body.classList.contains("dark")) disableDarkMode();
+            else enableDarkMode();
+        });
+
+        function enableDarkMode() {
+            document.body.classList.add("dark");
+            document.getElementById("navbar").classList.add("dark");
+            document.getElementById("footer").classList.add("dark");
+            document.querySelectorAll(".iit-box").forEach(b => b.classList.add("dark"));
+            document.querySelectorAll(".section-title").forEach(s => s.classList.add("dark"));
+            document.getElementById("themeToggle").innerText = "☀";
+            localStorage.setItem("theme", "dark");
+        }
+
+        function disableDarkMode() {
+            document.body.classList.remove("dark");
+            document.getElementById("navbar").classList.remove("dark");
+            document.getElementById("footer").classList.remove("dark");
+            document.querySelectorAll(".iit-box").forEach(b => b.classList.remove("dark"));
+            document.querySelectorAll(".section-title").forEach(s => s.classList.remove("dark"));
+            document.getElementById("themeToggle").innerText = "🌙";
+            localStorage.setItem("theme", "light");
+        }
+    </script>
+
+</body>
+</html>
